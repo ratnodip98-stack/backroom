@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backroom: five free tools for marketing's unowned problems</title>
+<meta name="claude:search" content="Free, open-source toolkit for marketers and brand managers. Five tools: Scheme Verdict (will a discount or free-goods scheme pay back), Gut Check Ledger (score your team's predictions), Claim Locker (evidence behind every marketing claim), Definition Court (settle what lead, customer and CAC mean), Promo Hangover (did the promo create sales or just borrow them). Runs in the browser, nothing leaves the page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f4f0;--card:#fff;--ink:#1c1b22;--mute:#615f6b;--line:#dcd9d0;--accent:#3a47c4;--on-accent:#fff;--scale:#1b7f45;--cont:#1f5fa8;--hold:#8f5c00;--fix:#b34a12;--kill:#b42318;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121218;--card:#1b1b24;--ink:#ecebf2;--mute:#a6a4b3;--line:#2e2d3a;--accent:#8f9bff;--on-accent:#12132b;--scale:#5ccd8a;--cont:#78aef0;--hold:#e3ac4c;--fix:#f08a57;--kill:#f27d70;color-scheme:dark}}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px 64px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#top{padding:36px 0 18px;display:grid;gap:10px}
+#top h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.04;letter-spacing:-.02em}
+#top p{margin:0;max-width:64ch;color:var(--mute)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.badge{font:500 .78rem var(--mono);border:1px solid var(--line);background:var(--card);padding:4px 10px;border-radius:999px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:2;border-bottom:1px solid var(--line)}
+.tab{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:40px;font-weight:500}
+.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.panel{display:grid;gap:14px;margin-top:18px}
+.panel[hidden]{display:none}
+.intro{margin:0;max-width:70ch;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar h2{font-size:1.35rem;margin-right:auto}
+.btn{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:8px;cursor:pointer;min-height:40px;font-weight:500}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.small{min-height:32px;padding:4px 10px;font-size:.85rem}
+.banner{border:1px dashed var(--hold);color:var(--hold);padding:8px 12px;border-radius:8px;font-size:.88rem;background:color-mix(in srgb,var(--hold) 8%,transparent)}
+.note{border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:8px;font-size:.88rem;color:var(--mute)}
+.status{font-size:.88rem;color:var(--mute);min-height:1.3em}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;min-width:0}
+.item summary{cursor:pointer;display:flex;gap:10px;align-items:center;font-family:var(--display);font-weight:600;list-style:revert}
+.item summary .cn{margin-right:auto;min-width:0;overflow-wrap:anywhere}
+.item[open] summary{margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.grid .wide{grid-column:span 2}.grid .full{grid-column:1/-1}
+@media (max-width:420px){.grid .wide{grid-column:span 1}}
+.field{display:grid;gap:4px;align-content:start}
+.field[hidden]{display:none}
+.field label{font-size:.82rem;font-weight:500}
+.field .hint{font-size:.74rem;color:var(--mute)}
+.field input,.field select,.field textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:40px}
+.field textarea{min-height:64px;resize:vertical}
+.crow{display:flex;justify-content:flex-end;margin-top:10px}
+.mini{font:700 .75rem var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--v,var(--mute));border:1px solid color-mix(in srgb,var(--v,var(--mute)) 50%,transparent);padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--v,var(--mute)) 8%,transparent);white-space:nowrap}
+.t-good{--v:var(--scale)}.t-info{--v:var(--cont)}.t-warn{--v:var(--hold)}.t-bad{--v:var(--fix)}.t-crit{--v:var(--kill)}.t-mute{--v:var(--mute)}
+.sum{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:.92rem}
+.vc{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--v);border-radius:12px;padding:16px 18px;display:grid;gap:12px}
+.vtop{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.vtop h3{font-size:1.1rem;margin-right:auto;overflow-wrap:anywhere}
+.pill{font:700 .95rem var(--display);color:var(--v);letter-spacing:.02em;text-transform:uppercase}
+.head{font-weight:600;font-size:1.02rem}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}
+.num{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.num small{display:block;color:var(--mute);font-size:.74rem}
+.num span{font:500 1.02rem var(--mono);font-variant-numeric:tabular-nums}
+.vc ul{margin:0;padding-left:1.1rem;display:grid;gap:4px;font-size:.93rem}
+.vc h4{margin:0 0 4px;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+.empty{color:var(--mute);padding:10px 0}
+.rows{display:grid;gap:6px}
+.rowb{display:grid;grid-template-columns:90px 1fr 130px;gap:10px;align-items:center;font:400 .82rem var(--mono)}
+.rowb .trk{background:var(--bg);border:1px solid var(--line);border-radius:4px;height:14px;position:relative;overflow:hidden}
+.rowb .fil{position:absolute;inset:0 auto 0 0;background:var(--accent);opacity:.75}
+.rowb.cur .fil{background:var(--fix);opacity:1}
+.rowb.never .fil{background:var(--kill);opacity:.8}
+.chart svg{width:100%;height:auto;display:block}
+.chart text{fill:var(--mute);font:400 11px var(--mono)}
+table.t{border-collapse:collapse;width:100%;font-size:.88rem}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.scroll{overflow-x:auto}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.entry .grid{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+details.how{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px}
+details.how summary{cursor:pointer;font-weight:600}
+details.how ol,details.how ul{padding-left:1.2rem;display:grid;gap:8px;max-width:72ch}
+details.how code{font:500 .85rem var(--mono);background:var(--bg);padding:1px 5px;border-radius:4px}
+textarea.box{width:100%;font:400 .8rem var(--mono);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px}
+.pre{font:400 .85rem var(--mono);white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+#foot{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:.9rem;display:grid;gap:6px}
+#foot a{color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+<h1>Backroom</h1>
+<p>Five free tools for the marketing problems nobody owns: does a scheme pay back, is our gut any good, can we prove that claim, do we agree on our own words, and did that promo create sales or just borrow them.</p>
+<div class="badges"><span class="badge">Free and open source (MIT)</span><span class="badge">Runs in your browser</span><span class="badge">Rules you can read, no black box</span></div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="Tools">
+<button class="tab" role="tab" id="tab-scheme" data-act="tab" data-t="scheme" aria-controls="p-scheme">Scheme Verdict</button>
+<button class="tab" role="tab" id="tab-gut" data-act="tab" data-t="gut" aria-controls="p-gut">Gut Check</button>
+<button class="tab" role="tab" id="tab-claims" data-act="tab" data-t="claims" aria-controls="p-claims">Claim Locker</button>
+<button class="tab" role="tab" id="tab-defs" data-act="tab" data-t="defs" aria-controls="p-defs">Definition Court</button>
+<button class="tab" role="tab" id="tab-promo" data-act="tab" data-t="promo" aria-controls="p-promo">Promo Hangover</button>
+</nav>
+
+<section class="panel" id="p-scheme" role="tabpanel" aria-labelledby="tab-scheme">
+<p class="intro">Will a discount, a free-goods deal or a rebate pay for itself? Enter the price, cost and what you sell in a normal period. It tells you how much extra volume you need, and whether to run, redesign or drop the scheme.</p>
+<div class="bar"><h2>Your schemes</h2>
+<button class="btn" data-act="example" data-m="scheme" type="button">Load example data</button>
+<button class="btn" data-act="add" data-m="scheme" type="button">Add scheme</button>
+<button class="btn" data-act="clear" data-m="scheme" type="button">Clear all</button></div>
+<div class="banner" id="ex-scheme" hidden>Example data (synthetic). Not real schemes. Clear all to enter your own.</div>
+<div class="field" style="max-width:180px"><label for="cur">Currency symbol</label><input id="cur" type="text" data-m="set" data-k="currency" maxlength="4"></div>
+<div id="in-scheme" class="rows"></div>
+<div id="out-scheme" class="rows"></div>
+<div class="bar"><button class="btn" data-act="copy" data-m="scheme" type="button">Copy results as CSV</button><span class="status" id="st-scheme" role="status"></span></div>
+<textarea class="box" id="box-scheme" hidden readonly rows="6"></textarea>
+<details class="how"><summary>How a verdict is decided</summary><ol>
+<li><b>Margin per unit now:</b> price minus cost. <b>Under the scheme:</b> a discount lowers the price; "buy X get Y free" lowers the average price per delivered unit to price times X divided by (X plus Y); a rebate is taken off the margin.</li>
+<li><b>Break-even units</b> = (normal units times normal margin + fixed scheme costs) divided by the scheme margin. The extra volume you need is that figure against your normal units.</li>
+<li><b>Why it is so high:</b> everyone who would have bought anyway also gets the cheaper price. A 20% price cut on a 40% margin needs double the volume just to stand still.</li>
+<li><b>Run:</b> your expected lift is at least 1.25 times the lift needed. <b>Marginal:</b> it clears break-even by less than that. <b>Redesign:</b> it loses money, but a shallower scheme would break even at your expected lift (the tool shows how deep). <b>Drop:</b> no depth works, or the scheme leaves no margin at all.</li>
+<li><b>After the scheme:</b> add the units you actually sold. You get <b>Paid back</b> or <b>Lost money</b> from the real profit change. Check Promo Hangover for volume pulled forward from later weeks.</li>
+<li>The 1.25 cushion is an editable starting point, not a universal rule. Expected lift is your estimate: use the lift past schemes really delivered.</li></ol></details>
+</section>
+
+<section class="panel" id="p-gut" role="tabpanel" aria-labelledby="tab-gut" hidden>
+<p class="intro">Before a campaign, write down what you think will happen and how sure you are. Later, mark it right or wrong. This shows whether your team's confidence matches reality.</p>
+<div class="note">Write each call as a statement that can be true or false, such as "Variant B beats A on conversion". Set your confidence that it is <b>true</b>, from 50 to 99%. If you believe it is false, flip the statement.</div>
+<div class="bar"><h2>Your calls</h2>
+<button class="btn" data-act="example" data-m="gut" type="button">Load example data</button>
+<button class="btn primary" data-act="add" data-m="gut" type="button">Log a call</button>
+<button class="btn" data-act="clear" data-m="gut" type="button">Clear all</button></div>
+<div class="banner" id="ex-gut" hidden>Example data (synthetic). Not a real team. Clear all to start your own ledger.</div>
+<div id="in-gut" class="rows"></div>
+<h2 style="font-size:1.35rem;margin-top:10px">Your score</h2>
+<div id="out-gut" class="rows"></div>
+<div class="bar"><button class="btn" data-act="copy" data-m="gut" type="button">Copy ledger as CSV</button><span class="status" id="st-gut" role="status"></span></div>
+<textarea class="box" id="box-gut" hidden readonly rows="6"></textarea>
+<details class="how"><summary>How the score works</summary><ol>
+<li><b>Hit rate</b> is the share of resolved calls that came true. <b>Average confidence</b> is what you said on average. If you said 80% and were right 60% of the time, you are overconfident.</li>
+<li><b>Brier score</b> averages (confidence minus outcome) squared, where an outcome is 1 if true and 0 if not. Lower is better. Saying 50% on everything scores 0.25, so beating 0.25 means your confidence carries real information.</li>
+<li><b>Calibration table:</b> calls are grouped by confidence band. In a calibrated team, calls made at about 70% come true about 70% of the time.</li>
+<li><b>Verdict:</b> needs 10 resolved calls. A gap of more than 8 points between confidence and hit rate is called overconfident or underconfident.</li>
+<li>Small samples are noisy. Treat the first 20 calls as a habit-builder, not a ranking of people.</li></ol></details>
+</section>
+
+<section class="panel" id="p-claims" role="tabpanel" aria-labelledby="tab-claims" hidden>
+<p class="intro">Keep every marketing claim next to the proof behind it, who owns it, when it must be re-checked and where it is used. Find the weak ones before a regulator or a competitor does.</p>
+<div class="note">This is a record-keeper and a checklist, not legal advice. Rules differ by country and product. Many advertising regulators expect you to hold the evidence before the claim goes live. Have a specialist review high-risk claims.</div>
+<div class="bar"><h2>Your claims</h2>
+<button class="btn" data-act="example" data-m="claims" type="button">Load example data</button>
+<button class="btn primary" data-act="add" data-m="claims" type="button">Add claim</button>
+<button class="btn" data-act="clear" data-m="claims" type="button">Clear all</button></div>
+<div class="banner" id="ex-claims" hidden>Example data (synthetic). Not real claims or evidence. Clear all to enter your own.</div>
+<div id="in-claims" class="rows"></div>
+<h2 style="font-size:1.35rem;margin-top:10px">Claim check</h2>
+<div id="out-claims" class="rows"></div>
+<div class="bar"><button class="btn" data-act="copy" data-m="claims" type="button">Copy as CSV</button><span class="status" id="st-claims" role="status"></span></div>
+<textarea class="box" id="box-claims" hidden readonly rows="6"></textarea>
+<details class="how"><summary>What gets flagged</summary><ol>
+<li><b>No evidence:</b> evidence type is "None yet", or there is no reference to the file, link or note.</li>
+<li><b>Expired:</b> the review date has passed. <b>Due soon:</b> it falls in the next 30 days.</li>
+<li><b>Look closer:</b> absolute wording (best, only, proven, never, 100%, natural, green and similar), a health or environmental claim, a comparison backed only by a survey, a testimonial, no owner or no review date.</li>
+<li>These are prompts to look again. They do not prove a claim is acceptable or unacceptable.</li></ol></details>
+</section>
+
+<section class="panel" id="p-defs" role="tabpanel" aria-labelledby="tab-defs" hidden>
+<p class="intro">Marketing, sales and finance often use the same word for different things. Each team writes its own definition. The tool puts them side by side, flags the clashes, and builds one agreed dictionary.</p>
+<div class="bar"><h2>Terms and teams</h2>
+<button class="btn" data-act="example" data-m="defs" type="button">Load example data</button>
+<button class="btn primary" data-act="add" data-m="defs" type="button">Add term</button>
+<button class="btn" data-act="clear" data-m="defs" type="button">Clear all</button></div>
+<div class="banner" id="ex-defs" hidden>Example data (synthetic). Not any real company's definitions. Clear all to start your own.</div>
+<div class="field" style="max-width:520px"><label for="teams">Teams (comma separated)</label><input id="teams" type="text" data-m="teams" data-k="teams"><span class="hint">Press Tab or click away to apply. Removing a team hides its definitions.</span></div>
+<div id="in-defs" class="rows"></div>
+<h2 style="font-size:1.35rem;margin-top:10px">Where you disagree</h2>
+<div id="out-defs" class="rows"></div>
+<div class="bar"><button class="btn" data-act="copy" data-m="defs" type="button">Copy agreed dictionary</button><span class="status" id="st-defs" role="status"></span></div>
+<textarea class="box" id="box-defs" hidden readonly rows="8"></textarea>
+<details class="how"><summary>How clashes are found</summary><ol>
+<li>Each definition is cut into its meaningful words. Two definitions are compared by how many words they share.</li>
+<li><b>Conflict:</b> little overlap, or the definitions contain different numbers (for example a lead score of 50 against 80). <b>Check:</b> partial overlap. <b>Match:</b> high overlap from every team. <b>Missing:</b> at least one team has not written a definition.</li>
+<li><b>Agreed:</b> once you type an agreed definition, the term is closed and goes into the dictionary.</li>
+<li>Word overlap is a flag, not a judge. Two definitions can share words and still mean different things, so read the pairs yourself.</li></ol></details>
+</section>
+
+<section class="panel" id="p-promo" role="tabpanel" aria-labelledby="tab-promo" hidden>
+<p class="intro">A promotion spikes sales. But did it create new sales, or just pull next month's forward? Paste your sales by week (or day) and mark the promo. It measures the lift and the hangover.</p>
+<div class="bar"><h2>Your sales data</h2>
+<button class="btn" data-act="example" data-m="promo" type="button">Load example data</button>
+<button class="btn" data-act="clear" data-m="promo" type="button">Clear all</button></div>
+<div class="banner" id="ex-promo" hidden>Example data (synthetic). Not real sales. Clear all to paste your own.</div>
+<div class="item"><div class="grid">
+<div class="field full"><label for="pr-text">Sales per period, one number per line (or comma separated)</label><textarea id="pr-text" rows="6" data-m="promo" data-k="text" spellcheck="false" placeholder="412&#10;398&#10;405&#10;..."></textarea><span class="hint">You can paste "date,units" rows: the last number on each line is used.</span></div>
+<div class="field"><label for="pr-start">First promo period</label><input id="pr-start" type="text" inputmode="numeric" data-m="promo" data-k="start"><span class="hint">Period number, counting from 1</span></div>
+<div class="field"><label for="pr-end">Last promo period</label><input id="pr-end" type="text" inputmode="numeric" data-m="promo" data-k="end"></div>
+<div class="field"><label for="pr-pre">Periods used as "normal"</label><input id="pr-pre" type="text" inputmode="numeric" data-m="promo" data-k="preN"><span class="hint">Before the promo</span></div>
+<div class="field"><label for="pr-post">Periods to watch after</label><input id="pr-post" type="text" inputmode="numeric" data-m="promo" data-k="postN"></div>
+<div class="field"><label for="pr-margin">Profit per extra unit</label><input id="pr-margin" type="text" inputmode="decimal" data-m="promo" data-k="margin"><span class="hint">Optional</span></div>
+<div class="field"><label for="pr-cost">Promo cost</label><input id="pr-cost" type="text" inputmode="decimal" data-m="promo" data-k="cost"><span class="hint">Optional</span></div>
+</div></div>
+<h2 style="font-size:1.35rem;margin-top:6px">Result</h2>
+<div id="out-promo" class="rows"></div>
+<div class="bar"><button class="btn" data-act="copy" data-m="promo" type="button">Copy summary as CSV</button><span class="status" id="st-promo" role="status"></span></div>
+<textarea class="box" id="box-promo" hidden readonly rows="6"></textarea>
+<details class="how"><summary>How the hangover is measured</summary><ol>
+<li><b>Normal level:</b> the average of the periods before the promo (default 8, at least 4 needed). <b>Typical swing:</b> their standard deviation.</li>
+<li><b>Lift:</b> promo average against normal. If the promo average sits inside the typical swing, the tool says there is no provable lift.</li>
+<li><b>Hangover:</b> units below normal in the periods after (default 4). <b>Borrowed share</b> is that dip divided by the extra units during the promo.</li>
+<li><b>Real growth:</b> under 25% borrowed. <b>Partly borrowed:</b> 25 to 50%. <b>Mostly borrowed:</b> 50% or more.</li>
+<li><b>Limits:</b> a flat baseline ignores trend and seasonality (the tool warns if sales were drifting before the promo). A dip can last longer than the periods you watch. For proof, run a test with a control group.</li></ol></details>
+</section>
+
+<footer id="foot">
+<div>MIT licence. Copy it, change it, ship it. Nothing you type leaves this page; it is saved only in this browser.</div>
+<div>Built by Ratnodip Chattapadhyay. <a href="https://www.linkedin.com/in/ratnodipc" target="_blank" rel="noopener">linkedin.com/in/ratnodipc</a> · Also free: <a href="https://ratnodip98-stack.github.io/campaign-verdict/" target="_blank" rel="noopener">Campaign Verdict</a></div>
+</footer>
+</div>
+
+<script>
+/*ENGINE*/
+</script>
